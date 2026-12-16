@@ -1,0 +1,139 @@
+name: Dual zone wine cooler
+products:
+  - id: pyjgovkcoemdubwv
+    manufacturer: Dunavox
+    model: DX-108.330
+entities:
+  - entity: climate
+    name: Upper zone
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: cool
+          - dps_val: false
+            value: "off"
+      - id: 2
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 5
+          max: 12
+      - id: 6
+        type: integer
+        name: current_temperature
+      - id: 20
+        type: integer
+        name: temperature_f
+        hidden: true
+      - id: 21
+        type: integer
+        name: current_temperature_f
+        hidden: true
+  - entity: climate
+    name: Lower zone
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: cool
+          - dps_val: false
+            value: "off"
+      - id: 105
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 12
+          max: 20
+      - id: 106
+        type: integer
+        name: current_temperature
+      - id: 107
+        type: integer
+        name: temperature_f
+        hidden: true
+      - id: 108
+        type: integer
+        name: current_temperature_f
+        hidden: true
+  - entity: light
+    dps:
+      - id: 101
+        type: string
+        name: brightness
+        mapping:
+          - dps_val: "0"
+            value: 0
+          - dps_val: "50"
+            value: 128
+          - dps_val: "100"
+            value: 255
+      - id: 103
+        type: string
+        name: effect
+        mapping:
+          - dps_val: white
+            value: White
+          - dps_val: yellow
+            value: Amber
+          - dps_val: blue
+            value: Blue
+  - entity: switch
+    translation_key: sound
+    category: config
+    dps:
+      - id: 110
+        type: boolean
+        name: switch
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 5
+        type: boolean
+        name: lock
+  - entity: select
+    name: Selected zone
+    icon: "mdi:fridge"
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        mapping:
+          - dps_val: up
+            value: Upper
+          - dps_val: down
+            value: Lower
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 4
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 10
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 10
+        type: bitfield
+        name: fault_code
